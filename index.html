@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahil Sutar | Data Analyst Portfolio</title>
+  <meta name="description" content="Sahil Sutar – Data Analyst skilled in Python, SQL, and Power BI. Explore my chess-themed portfolio showcasing projects, skills, and achievements." />
+  <meta property="og:title" content="Sahil Sutar | Data Analyst" />
+  <meta property="og:description" content="Data Analyst transforming raw data into strategic insights – like a grandmaster reading the board." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════ CURSOR TRAIL ═══════════════════════════════════ -->
+  <div id="cursor-glow" class="cursor-glow"></div>
+
+  <!-- ═══════════════════════════════════ NAV ═══════════════════════════════════ -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" id="nav-logo">
+        <span class="chess-icon">♔</span>
+        <span class="logo-text">Sahil<span class="accent">.</span></span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" class="nav-link" data-piece="♙">About</a></li>
+        <li><a href="#skills" class="nav-link" data-piece="♗">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-piece="♜">Projects</a></li>
+        <li><a href="#certifications" class="nav-link" data-piece="♛">Certs</a></li>
+        <li><a href="#contact" class="nav-link" data-piece="♚">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark mode" title="Toggle theme">
+        <div class="toggle-knob">
+          <span class="icon-dark">☀</span>
+          <span class="icon-light">☾</span>
+        </div>
+      </button>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-progress" id="nav-progress"></div>
+  </nav>
+
+  <!-- ═══════════════════════════════════ HERO ═══════════════════════════════════ -->
+  <section id="hero" class="hero-section">
+    <div class="chess-board-bg" id="chess-board-bg"></div>
+    <div class="hero-overlay"></div>
+
+    <!-- Floating chess pieces -->
+    <div class="floating-pieces" id="floating-pieces">
+      <span class="fp fp1">♔</span>
+      <span class="fp fp2">♕</span>
+      <span class="fp fp3">♖</span>
+      <span class="fp fp4">♗</span>
+      <span class="fp fp5">♘</span>
+      <span class="fp fp6">♙</span>
+      <span class="fp fp7">♚</span>
+      <span class="fp fp8">♛</span>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge" id="hero-badge">
+        <span>♟</span> Data Analyst
+      </div>
+      <h1 class="hero-title" id="hero-title">
+        <span class="title-line">Sahil</span>
+        <span class="title-line accent-white">Sutar</span>
+      </h1>
+      <p class="hero-tagline" id="hero-tagline">
+        <span class="typewriter" id="typewriter">Every dataset tells a story — I find the winning move.</span>
+      </p>
+      <p class="hero-desc">
+        Data Analyst • Python • SQL • Power BI • Transforming raw data into strategic insights
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary" id="hero-cta-projects">
+          <span>View My Work</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#contact" class="btn-outline" id="hero-cta-contact">Get In Touch</a>
+        <a href="Sahil_Sutar_Resume.pdf" class="btn-resume" id="hero-cta-resume" download>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          <span>Resume</span>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card" id="stat-projects">
+          <span class="stat-icon">♜</span>
+          <span class="stat-number" data-target="4">0</span>
+          <span class="stat-label">Projects</span>
+        </div>
+        <div class="stat-card" id="stat-skills">
+          <span class="stat-icon">♗</span>
+          <span class="stat-number" data-target="8">0</span>
+          <span class="stat-label">Skills</span>
+        </div>
+        <div class="stat-card" id="stat-cgpa">
+          <span class="stat-icon">♔</span>
+          <span class="stat-number" data-target="73" data-decimal="true">0</span>
+          <span class="stat-label">CGPA</span>
+        </div>
+        <div class="stat-card" id="stat-certs">
+          <span class="stat-icon">♛</span>
+          <span class="stat-number" data-target="2">0</span>
+          <span class="stat-label">Certifications</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint" id="scroll-hint">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ ABOUT ═══════════════════════════════════ -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-piece">♟</span>
+        <span class="section-subtitle">Opening Move</span>
+        <h2 class="section-title">About Me</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-visual reveal" id="about-visual">
+          <div class="chess-board-mini">
+            <div class="board-grid" id="mini-board"></div>
+            <div class="board-piece-display">
+              <span class="display-piece">♔</span>
+              <div class="piece-glow"></div>
+            </div>
+          </div>
+          <div class="about-badge-stack">
+            <div class="about-badge ab1">
+              <span>🎓</span>
+              <div>
+                <strong>B.Tech CSE</strong>
+                <small>D.Y. Patil Campus</small>
+              </div>
+            </div>
+            <div class="about-badge ab2">
+              <span>📍</span>
+              <div>
+                <strong>Kolhapur, MH</strong>
+                <small>Maharashtra, India</small>
+              </div>
+            </div>
+            <div class="about-badge ab3">
+              <span>📧</span>
+              <div>
+                <strong>Available</strong>
+                <small>Open to opportunities</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <div class="about-text">
+            <p class="about-intro">
+              Like a chess grandmaster who sees the entire board, I find patterns and signals in complex datasets — transforming noise into strategic clarity.
+            </p>
+            <p>
+              I'm a Data Analyst trained at <strong>Innomatics Research Labs</strong> with hands-on expertise in Python (Pandas, NumPy, Matplotlib, Seaborn), SQL, and Power BI. My focus lies in data cleaning, EDA, and building interactive dashboards that empower informed decision-making.
+            </p>
+            <p>
+              Currently completing my B.Tech in Computer Science &amp; Engineering at D.Y. Patil Technical Campus, Talsande (CGPA: 7.3), I'm passionate about applying analytical techniques to solve real-world problems.
+            </p>
+          </div>
+
+          <div class="about-info-grid">
+            <div class="info-item">
+              <span class="info-icon">♛</span>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:checkmate1sahil@gmail.com">checkmate1sahil@gmail.com</a>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">♜</span>
+              <div>
+                <strong>Degree</strong>
+                <span>B.Tech – CSE (2021–2025)</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">♗</span>
+              <div>
+                <strong>Specialization</strong>
+                <span>Data Analysis &amp; Visualization</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">♘</span>
+              <div>
+                <strong>Training</strong>
+                <span>Innomatics Research Labs</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-cta-row">
+            <a href="https://github.com/sahilsutar0110" target="_blank" rel="noopener" class="social-btn" id="about-github">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/sahil-sutar-88381b318/" target="_blank" rel="noopener" class="social-btn" id="about-linkedin">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ SKILLS ═══════════════════════════════════ -->
+  <section id="skills" class="section skills-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-piece">♗</span>
+        <span class="section-subtitle">The Arsenal</span>
+        <h2 class="section-title">Technical Skills</h2>
+      </div>
+
+      <div class="skills-layout">
+        <!-- Skill categories -->
+        <div class="skill-category reveal" id="skill-cat-1">
+          <div class="skill-cat-header">
+            <span class="cat-piece">♛</span>
+            <h3>Programming Languages</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag st-gold">Python</span>
+            <span class="skill-tag st-gold">SQL (MySQL)</span>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>Python</span><span class="skill-pct">88%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>SQL (MySQL)</span><span class="skill-pct">82%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-category reveal" id="skill-cat-2">
+          <div class="skill-cat-header">
+            <span class="cat-piece">♜</span>
+            <h3>Python Libraries</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag st-silver">Pandas</span>
+            <span class="skill-tag st-silver">NumPy</span>
+            <span class="skill-tag st-silver">Matplotlib</span>
+            <span class="skill-tag st-silver">Seaborn</span>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>Pandas &amp; NumPy</span><span class="skill-pct">85%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>Matplotlib &amp; Seaborn</span><span class="skill-pct">80%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-category reveal" id="skill-cat-3">
+          <div class="skill-cat-header">
+            <span class="cat-piece">♗</span>
+            <h3>Data Visualization</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag st-amber">Power BI</span>
+            <span class="skill-tag st-amber">Excel</span>
+            <span class="skill-tag st-amber">DAX</span>
+            <span class="skill-tag st-amber">Power Query</span>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>Power BI</span><span class="skill-pct">84%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="84"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>Excel</span><span class="skill-pct">78%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="78"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-category reveal" id="skill-cat-4">
+          <div class="skill-cat-header">
+            <span class="cat-piece">♘</span>
+            <h3>Analytical Techniques</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag st-green">EDA</span>
+            <span class="skill-tag st-green">Data Cleaning</span>
+            <span class="skill-tag st-green">Web Scraping</span>
+            <span class="skill-tag st-green">Dashboarding</span>
+          </div>
+          <div class="skill-bars">
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>EDA &amp; Data Cleaning</span><span class="skill-pct">86%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="86"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-label"><span>Dashboard Creation</span><span class="skill-pct">83%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" data-width="83"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Soft skills chess board -->
+        <div class="soft-skills-panel reveal" id="soft-skills">
+          <div class="skill-cat-header">
+            <span class="cat-piece">♙</span>
+            <h3>Soft Skills — The Pawns That Become Queens</h3>
+          </div>
+          <div class="soft-skills-grid">
+            <div class="soft-skill-item">
+              <div class="ss-icon">🧩</div>
+              <span>Problem Solving</span>
+            </div>
+            <div class="soft-skill-item">
+              <div class="ss-icon">🎯</div>
+              <span>Critical Thinking</span>
+            </div>
+            <div class="soft-skill-item">
+              <div class="ss-icon">🤝</div>
+              <span>Collaboration</span>
+            </div>
+            <div class="soft-skill-item">
+              <div class="ss-icon">💬</div>
+              <span>Communication</span>
+            </div>
+            <div class="soft-skill-item">
+              <div class="ss-icon">🔄</div>
+              <span>Adaptability</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ PROJECTS ═══════════════════════════════════ -->
+  <section id="projects" class="section projects-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-piece">♜</span>
+        <span class="section-subtitle">Grandmaster Plays</span>
+        <h2 class="section-title">Projects</h2>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <div class="project-card reveal" id="project-college">
+          <div class="project-rank">01</div>
+          <div class="project-piece">♛</div>
+          <div class="project-header">
+            <div class="project-tags-row">
+              <span class="ptag">Power BI</span>
+              <span class="ptag">Python</span>
+              <span class="ptag">Pandas</span>
+              <span class="ptag">Matplotlib</span>
+              <span class="ptag">Seaborn</span>
+            </div>
+          </div>
+          <h3 class="project-title">College Analytics: ROI, Placements &amp; Trends</h3>
+          <p class="project-desc">Data-driven insights into college placements, salaries, and admission exam trends — helping students and parents make informed college selection decisions.</p>
+          <ul class="project-bullets">
+            <li>Identified trends in placements, salaries &amp; admission exams for better student outcomes</li>
+            <li>Built interactive Power BI dashboards with Python visualizations for clear insights</li>
+            <li>Delivered actionable recommendations for college selection decisions</li>
+          </ul>
+          <div class="project-footer">
+            <div class="project-move">Ke4 → Strategic &amp; Impactful</div>
+            <div class="project-links">
+              <a href="https://github.com/sahilsutar0110" target="_blank" rel="noopener" class="proj-link" id="proj-link-college-gh">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card reveal" id="project-elections">
+          <div class="project-rank">02</div>
+          <div class="project-piece">♜</div>
+          <div class="project-header">
+            <div class="project-tags-row">
+              <span class="ptag">Python</span>
+              <span class="ptag">Web Scraping</span>
+              <span class="ptag">Pandas</span>
+              <span class="ptag">Matplotlib</span>
+            </div>
+          </div>
+          <h3 class="project-title">The Data of Democracy — Maharashtra Elections 2024</h3>
+          <p class="project-desc">Comprehensive analysis of Maharashtra 2024 Assembly Elections, uncovering patterns in candidate profiles, criminal cases, education, and wealth vs. win probability.</p>
+          <ul class="project-bullets">
+            <li>Scraped data from MyNeta &amp; Wikipedia using Python and BeautifulSoup</li>
+            <li>Performed EDA to validate scraped data against official Election Commission results</li>
+            <li>Analyzed criminal cases, education levels, wealth &amp; win probability correlations</li>
+          </ul>
+          <div class="project-footer">
+            <div class="project-move">Nf3 → Analytical Precision</div>
+            <div class="project-links">
+              <a href="https://github.com/sahilsutar0110" target="_blank" rel="noopener" class="proj-link" id="proj-link-elections-gh">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card reveal" id="project-weather">
+          <div class="project-rank">03</div>
+          <div class="project-piece">♗</div>
+          <div class="project-header">
+            <div class="project-tags-row">
+              <span class="ptag">Power BI</span>
+              <span class="ptag">Power Query</span>
+              <span class="ptag">DAX</span>
+            </div>
+          </div>
+          <h3 class="project-title">Weather Data Analysis Dashboard — Power BI</h3>
+          <p class="project-desc">A 5-page interactive Power BI dashboard analyzing 4 years of weather data across Telangana districts, supporting agriculture and climate planning decisions.</p>
+          <ul class="project-bullets">
+            <li>Analyzed 4 years of weather data across Telangana districts &amp; mandals</li>
+            <li>Detected seasonal trends, anomalies &amp; vulnerable regions for agriculture planning</li>
+            <li>Designed 5-page dashboard with centralized navigation &amp; interactive slicers</li>
+          </ul>
+          <div class="project-footer">
+            <div class="project-move">Bc4 → Strategic Foresight</div>
+            <div class="project-links">
+              <a href="https://github.com/sahilsutar0110" target="_blank" rel="noopener" class="proj-link" id="proj-link-weather-gh">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card reveal" id="project-grocery">
+          <div class="project-rank">04</div>
+          <div class="project-piece">♘</div>
+          <div class="project-header">
+            <div class="project-tags-row">
+              <span class="ptag">MySQL</span>
+              <span class="ptag">SQL</span>
+              <span class="ptag">Stored Procedures</span>
+            </div>
+          </div>
+          <h3 class="project-title">Grocery Management System — SQL</h3>
+          <p class="project-desc">A full-featured grocery management backend with optimized queries, billing automation, inventory alerts, and comprehensive sales reporting.</p>
+          <ul class="project-bullets">
+            <li>Developed optimized SQL queries, views &amp; stored procedures for billing automation</li>
+            <li>Implemented indexing &amp; query optimization for enhanced performance</li>
+            <li>Created reports on sales trends, fast items, profit margins &amp; supplier performance</li>
+          </ul>
+          <div class="project-footer">
+            <div class="project-move">O-O → Structured Defense</div>
+            <div class="project-links">
+              <a href="https://github.com/sahilsutar0110" target="_blank" rel="noopener" class="proj-link" id="proj-link-grocery-gh">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ EDUCATION ═══════════════════════════════════ -->
+  <section id="education" class="section education-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-piece">♙</span>
+        <span class="section-subtitle">The Opening Theory</span>
+        <h2 class="section-title">Education</h2>
+      </div>
+      <div class="education-card reveal" id="edu-card">
+        <div class="edu-chess-notation">e4</div>
+        <div class="edu-icon">🎓</div>
+        <div class="edu-content">
+          <h3>B.Tech — Computer Science &amp; Engineering</h3>
+          <h4>D.Y. Patil Technical Campus, Talsande</h4>
+          <p class="edu-location">📍 Kolhapur, Maharashtra</p>
+          <div class="edu-meta-row">
+            <div class="edu-meta-item">
+              <span class="edu-meta-label">Duration</span>
+              <span class="edu-meta-value">2021 – 2025</span>
+            </div>
+            <div class="edu-meta-item">
+              <span class="edu-meta-label">CGPA</span>
+              <span class="edu-meta-value cgpa-badge">7.3</span>
+            </div>
+          </div>
+          <p class="edu-desc">
+            Four-year undergraduate program specializing in Computer Science &amp; Engineering with a focus on data structures, algorithms, databases, and software development — providing the foundational framework for data analysis.
+          </p>
+        </div>
+        <div class="edu-board-decoration">
+          <div class="edu-board-row">
+            <span class="edu-sq dark"></span><span class="edu-sq light"></span><span class="edu-sq dark"></span><span class="edu-sq light"></span>
+          </div>
+          <div class="edu-board-row">
+            <span class="edu-sq light"></span><span class="edu-sq dark"></span><span class="edu-sq light"></span><span class="edu-sq dark"></span>
+          </div>
+          <div class="edu-board-row">
+            <span class="edu-sq dark"></span><span class="edu-sq light"></span><span class="edu-sq dark"></span><span class="edu-sq light"></span>
+          </div>
+          <div class="edu-board-row">
+            <span class="edu-sq light"></span><span class="edu-sq dark"></span><span class="edu-sq light"></span><span class="edu-sq dark"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ CERTIFICATIONS ═══════════════════════════════════ -->
+  <section id="certifications" class="section certs-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-piece">♛</span>
+        <span class="section-subtitle">Achievements Unlocked</span>
+        <h2 class="section-title">Certifications</h2>
+      </div>
+      <div class="certs-grid">
+        <div class="cert-card reveal" id="cert-dsa">
+          <div class="cert-piece">♔</div>
+          <div class="cert-rank-label">Certificate I</div>
+          <div class="cert-body">
+            <h3>Mastering Data Structures &amp; Algorithms</h3>
+            <p class="cert-issuer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+              Udemy
+            </p>
+            <p class="cert-desc">Comprehensive course covering sorting, searching, trees, graphs, dynamic programming, and complexity analysis.</p>
+          </div>
+          <div class="cert-badge">Verified ✓</div>
+        </div>
+
+        <div class="cert-card reveal" id="cert-python">
+          <div class="cert-piece">♕</div>
+          <div class="cert-rank-label">Certificate II</div>
+          <div class="cert-body">
+            <h3>Python for Data Analysis</h3>
+            <p class="cert-issuer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+              Innomatics Research Labs, Pune
+            </p>
+            <p class="cert-desc">Hands-on training in Python for data science including Pandas, NumPy, visualization libraries, and real-world data analysis projects.</p>
+          </div>
+          <div class="cert-badge">Verified ✓</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ CONTACT ═══════════════════════════════════ -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-piece">♚</span>
+        <span class="section-subtitle">Final Move</span>
+        <h2 class="section-title">Let's Connect</h2>
+        <p class="section-desc">Ready to make the next move? Reach out and let's create something extraordinary together.</p>
+      </div>
+
+      <div class="contact-layout">
+        <div class="contact-info reveal" id="contact-info">
+          <div class="contact-board">
+            <div class="cb-row">
+              <div class="contact-link-card" id="clc-email">
+                <div class="clc-icon">✉</div>
+                <div class="clc-content">
+                  <span class="clc-label">Email</span>
+                  <a href="mailto:checkmate1sahil@gmail.com" class="clc-value">checkmate1sahil@gmail.com</a>
+                </div>
+                <span class="clc-chess">♟</span>
+              </div>
+              <div class="contact-link-card" id="clc-linkedin">
+                <div class="clc-icon li-icon">in</div>
+                <div class="clc-content">
+                  <span class="clc-label">LinkedIn</span>
+                  <a href="https://www.linkedin.com/in/sahil-sutar-88381b318/" target="_blank" rel="noopener" class="clc-value">sahil-sutar-88381b318</a>
+                </div>
+                <span class="clc-chess">♟</span>
+              </div>
+              <div class="contact-link-card" id="clc-github">
+                <div class="clc-icon gh-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                </div>
+                <div class="clc-content">
+                  <span class="clc-label">GitHub</span>
+                  <a href="https://github.com/sahilsutar0110" target="_blank" rel="noopener" class="clc-value">sahilsutar0110</a>
+                </div>
+                <span class="clc-chess">♟</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap reveal" id="contact-form-wrap">
+          <form class="contact-form" id="contact-form" onsubmit="handleFormSubmit(event)">
+            <div class="form-group">
+              <label for="cf-name">Your Name</label>
+              <input type="text" id="cf-name" name="name" placeholder="Magnus Carlsen" required />
+            </div>
+            <div class="form-group">
+              <label for="cf-email">Your Email</label>
+              <input type="email" id="cf-email" name="email" placeholder="grandmaster@chess.com" required />
+            </div>
+            <div class="form-group">
+              <label for="cf-message">Your Message</label>
+              <textarea id="cf-message" name="message" rows="5" placeholder="Let's discuss a data project..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary form-submit" id="form-submit-btn">
+              <span>Send Message</span>
+              <span class="btn-piece">♟</span>
+            </button>
+            <div class="form-success" id="form-success" style="display:none;">
+              ♔ Message sent! I'll respond soon.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ FOOTER ═══════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-board">
+      <div class="footer-row" id="footer-board-row"></div>
+    </div>
+    <div class="footer-content">
+      <div class="footer-logo">
+        <span class="chess-icon">♔</span>
+        <span>Sahil Sutar</span>
+      </div>
+      <p class="footer-tagline">"In chess, every move matters. In data, every insight counts."</p>
+      <div class="footer-links">
+        <a href="https://github.com/sahilsutar0110" target="_blank" rel="noopener" id="footer-github">GitHub</a>
+        <span>·</span>
+        <a href="https://www.linkedin.com/in/sahil-sutar-88381b318/" target="_blank" rel="noopener" id="footer-linkedin">LinkedIn</a>
+        <span>·</span>
+        <a href="mailto:checkmate1sahil@gmail.com" id="footer-email">Email</a>
+      </div>
+      <p class="footer-copy">© 2025 Sahil Sutar · Built with ♟ and passion</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
